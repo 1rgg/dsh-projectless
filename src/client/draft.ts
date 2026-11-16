@@ -101,7 +101,7 @@ export function installProjectlessDrafts(ctx: Context, host: ProjectlessSessionH
     const draft: Draft = { model: catalog.default, permission: permissions.defaultPreset,
       ...preset === undefined ? {} : { preset }, plan: false, busy: false, uncertain: false, lastUsed: 0 }
     const id = sessions.createProjectlessDraft({ modelSelection: { next: draft.model }, permissions: { currentValue: draft.permission },
-      agentPreset: preset, plan: { active: false }, inbox: { 'next-turn': [] } })
+      agentPreset: preset, plan: { active: false }, inbox: { 'next-turn': [], 'next-step': [] } })
     drafts.set(id, draft)
     projectlessSessions.add(id)
     rememberBlank(id)

@@ -1,5 +1,21 @@
 # Changelog / 变更日志
 
+## 1.4.0 - 2026-11-16
+
+### 简体中文
+
+- 支持 Windows x64 DSH Desktop 0.2.2-rc.3，精确构建 `6b729fedde0c8fd03af7afdf5a711aa64fe87c3b`（dirty=false）。运行时门禁、适配器标识与七个原版模块指纹均已按该构建重算。
+- 修复空白无项目草稿只播种 `inbox['next-turn']` 的问题：rc.3 的 composer 还会读取 `inbox['next-step']`，缺失时 `InputBar` 抛 `Cannot read properties of undefined (reading 'some')`，导致整个 `conversation.composer.bar` 插槽不渲染、新会话页没有输入框。现两队列同时播种。
+- 为侧栏「未分组」行补一个悬停可见的「+」：rc.3 宿主的 `UngroupedProjectRow` 不再传 `create`，而插件的点击拦截本就依赖该按钮。按钮由插件自身的侧栏包装器以 DOM 注入方式补上，点击沿用 `projectless/restore-draft`（等价于 `drafts.start()`），不修改宿主 app.asar，也不影响模块指纹校验。
+- 说明：本版为本 fork 的社区手工适配产物，未经过上游的隔离验收流程（类型检查、88 项测试、桌面场景矩阵）。已在实际 rc.3 安装上使用验证，但仍建议先备份数据再升级。
+
+### English
+
+- Target the exact Windows x64 DSH Desktop 0.2.2-rc.3 build `6b729fedde0c8fd03af7afdf5a711aa64fe87c3b` (dirty=false). The runtime gate, the adapter id and all seven original-module fingerprints were recomputed for that build.
+- Fix the empty projectless draft seeding only `inbox['next-turn']`: the rc.3 composer also reads `inbox['next-step']`, and the missing queue makes `InputBar` throw `Cannot read properties of undefined (reading 'some')`, which crashes the whole `conversation.composer.bar` slot so the new-session page has no input box. Both queues are now seeded.
+- Give the sidebar "ungrouped" row a hover-visible "+": the rc.3 host no longer passes `create` to `UngroupedProjectRow`, while the plugin's click interception relies on that button. The plugin's own sidebar wrapper injects the button; clicks reuse `projectless/restore-draft` (equivalent to `drafts.start()`). No app.asar modification and no fingerprint change.
+- Note: this release is a community, hand-adapted build of this fork. It has not gone through the upstream isolated acceptance suite (type check, 88 tests, desktop scenario matrix). It is validated by hands-on use against a real rc.3 install; backing up data before upgrading is still recommended.
+
 ## 1.3.0 - 2026-10-31
 
 ### 简体中文

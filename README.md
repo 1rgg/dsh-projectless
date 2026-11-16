@@ -8,14 +8,17 @@ Write first, choose a project later. This plugin adds Codex-like no-project conv
 
 ## Compatibility
 
-**1.3.0 targets Windows x64 DSH Desktop 0.2.1-rc.5**, exact clean build `d4db512a969fccf0c5cc7ec8fe38e9c1d27af916`. The adapter checks the host build and original module fingerprints at runtime.
+**1.4.0 targets Windows x64 DSH Desktop 0.2.2-rc.3**, exact clean build `6b729fedde0c8fd03af7afdf5a711aa64fe87c3b`. The adapter checks the host build and original module fingerprints at runtime.
 
 | DSH Desktop | Plugin version | Notes |
 | --- | --- | --- |
-| 0.2.1-rc.5 | [1.3.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.3.0) | Exact Windows x64 build above |
+| 0.2.2-rc.3 | 1.4.0 (this fork) | Exact Windows x64 build above; hand-adapted, see CHANGELOG |
+| 0.2.1-rc.5 | [1.3.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.3.0) | Use that release's verified build |
 | 0.2.1-rc.3 | [1.2.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.2.0) | Use that release's verified build |
 | 0.2.1-rc.2 | [1.1.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.1.0) | Use that release's verified build |
 | rc.4, other builds or platforms | Not validated | Do not bypass the compatibility check |
+
+Version 1.4.0 is a community adaptation produced for this fork: the runtime gate, the seven module fingerprints and two client-side fixes were adjusted by hand against a real 0.2.2-rc.3 installation. It has not gone through the upstream isolated acceptance suite, so treat it as validated only by that hands-on use.
 
 The 1.x adapter is included in the plugin package. There is no separate installer, Node.js requirement for users, or app.asar modification. If you installed a patched 0.x version, restore the original application using its installation record before migrating.
 

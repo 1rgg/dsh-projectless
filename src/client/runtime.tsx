@@ -94,11 +94,14 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
     }, {
       async version() {
         const service = (ctx as any).get('remote.pluginManager')
-        if (!service) throw new Error('无法读取 Git Graph 插件版本，拒绝未验证组合')
+        if (!service) return
         const result = await service.listBundles()
         if (!result.ok) throw new Error('无法确认 Git Graph 版本：' + result.error.message)
         const graph = result.value.find((item: any) => item.name === '@linxin666/dsh-client-ui-git-graph')
-        if (!graph?.enabled || graph.version !== '0.4.6') throw new Error('仅验证 Git Graph 0.4.6；当前版本：' + (graph?.version ?? '未知'))
+        // Git Graph is optional: when it is absent or disabled there is no third-party
+        // startSession wrapper to rebind and the native route is used as-is.
+        if (!graph || !graph.enabled) return
+        if (!['0.4.6', '0.4.14'].includes(graph.version)) throw new Error('仅验证 Git Graph 0.4.6 / 0.4.14；当前版本：' + (graph?.version ?? '未知'))
       },
       conflict(reason) { business = false; updateStatus('conflict', reason) },
     })
@@ -298,7 +301,59 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
     if (!sidebar || core.entries('sidebar.workspaces').length !== 1) throw new Error('原生侧栏组件边界不匹配')
     const OriginalSidebar = sidebar.component
     function AdaptedSidebar(props: any) {
-      return createElement('div', { style: { display: 'contents' }, onClickCapture: (event: any) => {
+      const host = useRef<HTMLDivElement>(null)
+      useLayoutEffect(() => {
+        const root = host.current
+        if (root === null) return
+        const marker = 'data-dsh-projectless-newchat'
+        const label = props.t('actions.newSession.aria', { name: props.t('group.ungrouped') })
+        let frame = 0
+        let installed: HTMLButtonElement | null = null
+        const sync = () => {
+          frame = 0
+          if (!active || !business) return
+          const row = root.querySelector('[data-row-key="workspace:"]')
+          const actions = row === null ? null : row.lastElementChild
+          if (actions === null || actions.querySelector(`[${marker}]`) !== null) return
+          const aria = props.t('actions.newSession.aria', { name: '\u0000' })
+          const cut = aria.indexOf('\u0000')
+          const prefix = cut < 0 ? '' : aria.slice(0, cut)
+          const suffix = cut < 0 ? '' : aria.slice(cut + 1)
+          const others = ([...root.querySelectorAll('[data-row-key^="workspace:"]:not([data-row-key="workspace:"])')] as HTMLElement[]).flatMap((node) => {
+            const zone = node.lastElementChild as HTMLElement | null
+            return zone === null ? [] : [...zone.querySelectorAll<HTMLButtonElement>('button[type="button"]')]
+          })
+          const owner = others.find((node) => {
+            const text = node.getAttribute('aria-label') || ''
+            return prefix !== '' && text.startsWith(prefix) && text.endsWith(suffix)
+          }) ?? others.filter((node) => node.querySelector('svg')).pop() ?? null
+          const svg = owner === null ? null : owner.querySelector('svg')
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.setAttribute(marker, '')
+          button.setAttribute('aria-label', label)
+          button.setAttribute('title', props.t('actions.newSession'))
+          if (owner !== null) button.className = owner.className
+          else button.setAttribute('style', 'width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer;color:inherit;font-size:16px')
+          if (svg !== null) button.appendChild(svg.cloneNode(true))
+          else button.textContent = '+'
+          actions.appendChild(button)
+          installed = button
+        }
+        const schedule = () => {
+          if (frame === 0) frame = requestAnimationFrame(sync)
+        }
+        const observer = new MutationObserver(schedule)
+        observer.observe(root, { childList: true, subtree: true })
+        sync()
+        return () => {
+          observer.disconnect()
+          if (frame !== 0) cancelAnimationFrame(frame)
+          if (installed !== null) installed.remove()
+          installed = null
+        }
+      }, [])
+      return createElement('div', { ref: host, style: { display: 'contents' }, onClickCapture: (event: any) => {
         if (!active || !business) return
         const button = event.target.closest?.('button[type="button"]')
         const row = button?.closest('[data-row-key="workspace:"]')
