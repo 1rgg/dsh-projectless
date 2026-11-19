@@ -8,7 +8,7 @@ import { ADAPTER_ID, RUNTIME_PACKAGE_VERSION, TARGET_BUILD, originalInstance, wr
 const installations = new WeakMap<object, { status: RuntimeStatus, title: NativeTitleBridge }>()
 
 export function assertTargetManifest(manifest: { version?: string | undefined, dshBuildCommit?: string | undefined, dshBuildDirty?: boolean | undefined }) {
-  if (manifest.version !== '0.2.2-rc.3' || manifest.dshBuildCommit !== void 0 && manifest.dshBuildCommit !== TARGET_BUILD || manifest.dshBuildDirty === true) throw new Error('宿主构建不在支持范围内')
+  if (manifest.version !== '0.2.2-rc.5' || manifest.dshBuildCommit !== void 0 && manifest.dshBuildCommit !== TARGET_BUILD || manifest.dshBuildDirty === true) throw new Error('宿主构建不在支持范围内')
 }
 
 export function assertTargetModule(path: string, read: () => Buffer) {
@@ -24,7 +24,7 @@ export function activateHostRuntime(ctx: Context): { status: RuntimeStatus, titl
   let active = true
   try {
     const archive = process.argv.map(arg => /^(.*?\.asar)(?:[/\\]|$)/i.exec(arg)?.[1]).find(Boolean)
-    if (process.platform !== 'win32' || !archive) throw new Error('仅支持已验证的 Windows Desktop 0.2.2-rc.3 构建')
+    if (process.platform !== 'win32' || !archive) throw new Error('仅支持已验证的 Windows Desktop 0.2.2-rc.5 构建')
     const manifest = JSON.parse(readFileSync(join(archive, 'package.json'), 'utf8'))
     status.build = manifest.dshBuildCommit ?? 'unknown'
     assertTargetManifest(manifest)
@@ -102,8 +102,8 @@ export function activateHostRuntime(ctx: Context): { status: RuntimeStatus, titl
   }
 }
 
-// Byte fingerprints of the original modules in the verified 0.2.2-rc.1 archive.
-// Regenerated from the shipped app.asar (dshBuildCommit 6b729fedde0c8fd03af7afdf5a711aa64fe87c3b).
+// Byte fingerprints of the original modules in the verified 0.2.2-rc.5 archive.
+// Regenerated from the shipped app.asar (dshBuildCommit 3f85d888b1297107937d9bd5b853f7e733e179a4).
 const TARGET_MODULES: Record<string, string> = {
 "dsh-client-file-upload/lib/client.js": "57e8b8c03c98f1a59b03a0a7b9c8fd0b70d48724961dd68a4aef49c4bf860b96",
   "dsh-api-gateway/lib/client.browser.js": "3b505de5bca1cd96de580895ce752384e572eb4ffefbe1684f0c65b1c6ade7c8",

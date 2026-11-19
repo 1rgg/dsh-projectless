@@ -1,5 +1,19 @@
 # Changelog / 变更日志
 
+## 1.5.0 - 2026-11-19
+
+### 简体中文
+
+- 适配 Windows x64 DSH Desktop 0.2.2-rc.5，精确构建 `3f85d888b1297107937d9bd5b853f7e733e179a4`（dirty=false）。运行时门禁版本号、`TARGET_BUILD` 与适配器标识已按该构建更新。
+- 七个原版模块指纹与 0.2.2-rc.3 完全相同（详见 `TARGET_MODULES`），因此未改动指纹表；实测 rc.5 仍无原生无项目会话能力，仍需本插件接管。
+- 上一版的两处客户端修复继续有效：`inbox` 双队列播种、侧栏「未分组」行注入「+」按钮。
+
+### English
+
+- Target Windows x64 DSH Desktop 0.2.2-rc.5, exact build `3f85d888b1297107937d9bd5b853f7e733e179a4` (dirty=false). The runtime gate version, `TARGET_BUILD` and adapter id were updated for that build.
+- The seven original-module fingerprints are identical to 0.2.2-rc.3, so the fingerprint table is unchanged. rc.5 still ships no native projectless support, so this plugin is still required.
+- Both client-side fixes from the previous release still apply: seeding both `inbox` queues and injecting the "+" button into the sidebar ungrouped row.
+
 ## 1.4.0 - 2026-11-16
 
 ### 简体中文

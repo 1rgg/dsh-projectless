@@ -8,17 +8,18 @@
 
 ## 兼容版本
 
-**1.4.0 支持 Windows x64 DSH Desktop 0.2.2-rc.3**，仅限原版、dirty=false 的精确构建 `6b729fedde0c8fd03af7afdf5a711aa64fe87c3b`。适配层会核对实际构建号和原版模块指纹。
+**1.5.0 支持 Windows x64 DSH Desktop 0.2.2-rc.5**，仅限原版、dirty=false 的精确构建 `3f85d888b1297107937d9bd5b853f7e733e179a4`。适配层会核对实际构建号和原版模块指纹。
 
 | DSH Desktop | 插件版本 | 说明 |
 | --- | --- | --- |
-| 0.2.2-rc.3 | 1.4.0（本 fork） | 仅限上述 Windows x64 精确构建；手工适配，见变更日志 |
+| 0.2.2-rc.5 | 1.5.0（本 fork） | 仅限上述 Windows x64 精确构建；手工适配，见变更日志 |
+| 0.2.2-rc.3 | 1.4.0（本 fork） | 上一版手工适配构建 |
 | 0.2.1-rc.5 | [1.3.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.3.0) | 使用对应发行说明中的已验证构建 |
 | 0.2.1-rc.3 | [1.2.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.2.0) | 使用对应发行说明中的已验证构建 |
 | 0.2.1-rc.2 | [1.1.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.1.0) | 使用对应发行说明中的已验证构建 |
 | rc.4、其他构建或平台 | 未验证 | 不应绕过兼容性检查 |
 
-1.4.0 是本 fork 的社区适配版：运行时门禁、七个模块指纹以及两处客户端缺陷修复，都是针对真实 0.2.2-rc.3 安装手工改的。它没有走上游那套隔离验收流程，因此只能视为「已在上述实机使用中验证」。
+1.5.0 是本 fork 的社区适配版：运行时门禁与适配器标识是针对真实 0.2.2-rc.5 安装手工改的；七个模块指纹与上一版完全相同，两处客户端修复也原样保留。它没有走上游那套隔离验收流程，因此只能视为「已在上述实机使用中验证」。
 
 1.x 已把运行时适配层放进插件包，使用时无需单独安装器、Node.js 或改写 app.asar。曾安装 0.x 归档补丁的用户，需先按原安装记录恢复原版应用，再迁移插件。
 
