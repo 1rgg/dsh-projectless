@@ -1,5 +1,17 @@
 # Changelog / 变更日志
 
+## 1.5.1 - 2026-11-19
+
+### 简体中文
+
+- 修复 rc.5 新增插槽 `conversation.hero.options` 崩溃的问题：该插槽的占用者（`dsh-experimental-client-ui-forge` 的 WorktreeToggle）会打开会话级流，而无项目草稿的伪会话身份在 `invokeStream` 包装里被直接抛错，导致整条插槽条目崩溃（Console: `slot entry crashed in 'conversation.hero.options'`）。现改为返回一条已结束的空流，控件安静降级为「已断开」，不再崩溃。
+- 版本号、源码与产物同步为 1.5.1；其余与 1.5.0 相同。
+
+### English
+
+- Fix a crash in the new rc.5 slot `conversation.hero.options`: its occupant (`WorktreeToggle` from `dsh-experimental-client-ui-forge`) opens a session-scoped stream, and the projectless draft's synthetic session id used to `throw` inside the `invokeStream` wrapper, crashing the whole slot entry (Console: `slot entry crashed in 'conversation.hero.options'`). It now returns an already-finished idle stream, so the widget degrades quietly to "disconnected" instead of crashing.
+- Version, sources and build output bumped to 1.5.1; everything else matches 1.5.0.
+
 ## 1.5.0 - 2026-11-19
 
 ### 简体中文

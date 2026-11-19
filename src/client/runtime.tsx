@@ -74,6 +74,18 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
   const deny = () => ({ ok: false, error: { code: 'projectless/draft-only', message: '此操作需要真实会话，草稿身份不会发送到宿主。', details: {} } })
   const localIdentity = (value: unknown): boolean => isLocal(value)
     || typeof value === 'object' && value !== null && Object.values(value).some(localIdentity)
+  const idleStream = (endpoint: string): any => ({
+    endpoint,
+    send() {},
+    end() {},
+    dispose() {},
+    [Symbol.asyncIterator]() {
+      return {
+        next: () => Promise.resolve({ done: true, value: void 0 }),
+        return: () => Promise.resolve({ done: true, value: void 0 })
+      };
+    }
+  })
   try {
     if (sessions.createProjectlessDraft || /projectless\/new-session/.test(Function.prototype.toString.call(navigation.startSession))) throw new Error('检测到旧归档补丁；请先明确恢复原版后再启用')
     if (!core || typeof core.factory !== 'function' || !conversation.input) throw new Error('原生视图或输入服务不匹配')
@@ -233,7 +245,7 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
     })
     wrap(gateway, 'invokeStream', (original, receiver, args) => {
       const prepared = receiver.prepareInvocation(...args)
-      if (localIdentity(prepared.args)) throw new Error('本地草稿不支持会话流式端点')
+      if (localIdentity(prepared.args)) return idleStream(prepared.endpoint)
       return original.apply(receiver, args)
     })
     wrap(conversation.input, 'sink', (original, receiver, args) => {
