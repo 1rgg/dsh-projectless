@@ -435,7 +435,17 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
       known = next
       installFactory()
     }))
-    if (sessions.list.getSnapshot().phase === 'ready' && !restored) updateStatus('restart-required', '适配加载晚于原生启动恢复，请正常重启应用')
+    if (sessions.list.getSnapshot().phase === 'ready' && !restored) {
+      // 适配晚于原生启动恢复：不再要求重启，直接补做恢复决策（草稿只存在于内存，无需回填）
+      restored = true
+      try {
+        const lateChoice = decodeSelection(localStorage.getItem(SELECTION_KEY))
+        const lateSaved = navigation.selection.getSnapshot()
+        if (lateChoice.kind === 'projectless' && !lateSaved.subagentAddress) navigation.clearMain()
+      } catch {
+        // 恢复决策失败时保持当前选择，交由 confirm 决定后续状态
+      }
+    }
   } catch (error) {
     active = false
     for (const dispose of disposers.splice(0).reverse()) dispose()

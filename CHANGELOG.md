@@ -1,5 +1,15 @@
 # Changelog / 变更日志
 
+## 1.5.3 - 2026-12-01
+
+### 简体中文
+
+- 修复「适配加载晚于原生启动恢复」导致插件整体停用的问题：当插件客户端比宿主原生选择恢复更晚加载时，旧逻辑会置状态为 `restart-required`（设置里显示「适配加载晚于原生启动恢复，请正常重启应用」），业务能力全部关闭——侧栏「未分组」行的新建按钮与首页「无项目」入口同时消失，且 Console 没有任何报错。现改为就地补做恢复决策（草稿只存在于内存，无需回填），不再要求重启。
+
+### English
+
+- Fix the plugin going fully inactive with `restart-required` ("adaptation loaded after native startup restore, please restart") when the client module loads later than the host's native selection restore. In that state every business capability was switched off — the sidebar "Ungrouped" new-session button and the home "projectless" entry both disappeared while the console stayed clean. The plugin now performs the restore decision in place (drafts are memory-only, so nothing needs backfilling) instead of demanding a restart.
+
 ## 1.5.2 - 2026-12-01
 
 ### 简体中文
