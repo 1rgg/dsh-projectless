@@ -272,19 +272,27 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
       const pending = []
       for (const id of attachmentIds) if (localFiles.has(id)) {
         const attachment = receiver.draftAttachments.get(id)
-        if (attachment?.kind === 'file') {
-          requireActive()
-          signal?.throwIfAborted()
-          receiver.beginFileUpload(session.sessionId, attachment)
-          const operation = receiver.fileUploadOperations.get(id)
-          const abort = () => operation.controller.abort()
-          signal?.addEventListener('abort', abort, { once: true })
-          pending.push(operation.done.finally(() => signal?.removeEventListener('abort', abort)))
-        }
+        if (attachment === undefined) continue
+        requireActive()
+        signal?.throwIfAborted()
+        // 草稿阶段的上传被本插件挂起（status 'projectless-pending'），发送前必须在真实会话上重跑一次。
+        // 图片也必须处理：只要 fileUploads 里存在该 id，宿主就要求其 status 为 'ready'。
+        receiver.beginFileUpload(session.sessionId, attachment)
+        const operation = receiver.fileUploadOperations.get(id)
+        if (operation === undefined) throw new Error('附件上传未能启动，请重试')
+        const abort = () => operation.controller.abort()
+        signal?.addEventListener('abort', abort, { once: true })
+        pending.push(operation.done.finally(() => signal?.removeEventListener('abort', abort)))
       }
       await Promise.all(pending)
       if (pending.length) requireActive()
       signal?.throwIfAborted()
+      const uploads = receiver.fileUploads.getSnapshot()
+      for (const id of attachmentIds) if (localFiles.has(id)) {
+        const upload = uploads[id]
+        if (upload?.status === 'ready') continue
+        throw new Error('附件上传未完成：' + (upload?.status === 'error' ? (upload.message ?? '上传失败') : '请稍后重试'))
+      }
       return original.apply(receiver, args)
     })
     const inputDefinition = core.entries('conversation.composer.bar')[0]

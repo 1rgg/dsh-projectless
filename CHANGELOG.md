@@ -1,5 +1,17 @@
 # Changelog / 变更日志
 
+## 1.5.2 - 2026-12-01
+
+### 简体中文
+
+- 修复无项目会话首次发送带附件时失败的问题：宿主 `conversation.sendSession` 要求每个附件在 `fileUploads` 中的状态为 `ready`，否则抛 `one or more files have not finished uploading`。插件在草稿阶段把上传挂起为 `projectless-pending`（伪会话无法真实上传），而首条发送时只对 `kind === 'file'` 的附件在真实会话上重跑上传，图片附件因此永远停在挂起状态。
+- 现在对所有仍处于挂起状态的附件（含图片）都在真实会话上重跑上传，并在发送前校验 `ready`；失败时给出可读原因（`附件上传未完成：…`）而不是宿主的误导性提示。
+
+### English
+
+- Fix first-send failures when a projectless draft carries attachments: the host `conversation.sendSession` requires every attachment to be `ready` in `fileUploads` and otherwise throws `one or more files have not finished uploading`. The plugin suspends draft uploads as `projectless-pending` (a synthetic session cannot upload), but on first send it only re-ran the upload for `kind === 'file'` attachments, so image attachments stayed suspended forever.
+- Now every still-suspended attachment, images included, is re-uploaded against the real session and verified `ready` before sending; failures report a readable reason (`附件上传未完成：…`) instead of the host's misleading message.
+
 ## 1.5.1 - 2026-11-19
 
 ### 简体中文
