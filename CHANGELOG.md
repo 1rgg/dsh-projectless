@@ -1,5 +1,17 @@
 # Changelog / 变更日志
 
+## 3.0.2 - 2026-12-15
+
+### 简体中文
+- 修复 0.3.0-rc.2 下点击「新会话」无反应：0.3.0-rc.2 的 client api 对远端方法做严格的参数个数校验，`pluginManager/listBundles()` 不传参会抛 `client api: pluginManager/listBundles expected 1 argument(s), got 0`；该异常经 `verification.conflict` 把适配状态置为 conflict（business=false），导致工作区和未分组的「新会话」全部失效。现改为 `listBundles({})`。
+- Git Graph 版本检查改为非致命：检查失败只 console.warn，并按原生行为继续，不再停用整个适配。
+- 仍是 Windows x64 DSH Desktop 0.3.0-rc.2 精确构建 `7196f87a0274d73be3e5317f856286ca0487a298`，模块指纹未变。
+
+### English
+- Fix the dead "new session" clicks on 0.3.0-rc.2: its client api strictly validates argument counts, so `pluginManager/listBundles()` threw `client api: pluginManager/listBundles expected 1 argument(s), got 0`; through `verification.conflict` it set the adapter to conflict (business=false) and broke both workspace and ungrouped new-session. It now calls `listBundles({})`.
+- The Git Graph version check is non-fatal: a failure only console.warn's and continues with native behavior.
+- Still targets the Windows x64 DSH Desktop 0.3.0-rc.2 exact build `7196f87a0274d73be3e5317f856286ca0487a298`; module fingerprints unchanged.
+
 ## 3.0.1 - 2026-12-15
 
 ### 简体中文

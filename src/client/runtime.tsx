@@ -117,15 +117,19 @@ export function activateClientRuntime(ctx: Context): ClientRuntime {
       return ctx.bail('projectless/new-session', workspaceId as any, navigation.mainReference?.sessionId, options) === true
     }, {
       async version() {
-        const service = (ctx as any).get('remote.pluginManager')
-        if (!service) return
-        const result = await service.listBundles()
-        if (!result.ok) throw new Error('无法确认 Git Graph 版本：' + result.error.message)
-        const graph = result.value.find((item: any) => item.name === '@linxin666/dsh-client-ui-git-graph')
-        // Git Graph is optional: when it is absent or disabled there is no third-party
-        // startSession wrapper to rebind and the native route is used as-is.
-        if (!graph || !graph.enabled) return
-        if (!['0.4.6', '0.4.14'].includes(graph.version)) throw new Error('仅验证 Git Graph 0.4.6 / 0.4.14；当前版本：' + (graph?.version ?? '未知'))
+        try {
+          const service = (ctx as any).get('remote.pluginManager')
+          if (!service) return
+          const result = await service.listBundles({})
+          if (!result.ok) throw new Error('无法确认 Git Graph 版本：' + result.error.message)
+          const graph = result.value.find((item: any) => item.name === '@linxin666/dsh-client-ui-git-graph')
+          // Git Graph is optional: when it is absent or disabled there is no third-party
+          // startSession wrapper to rebind and the native route is used as-is.
+          if (!graph || !graph.enabled) return
+          if (!['0.4.6', '0.4.14'].includes(graph.version)) throw new Error('仅验证 Git Graph 0.4.6 / 0.4.14；当前版本：' + (graph?.version ?? '未知'))
+        } catch (error) {
+          console.warn('[projectless] Git Graph 版本检查失败，按原生行为继续：', error)
+        }
       },
       conflict(reason) { business = false; updateStatus('conflict', reason) },
     })

@@ -1,6 +1,6 @@
 {
   "name": "dsh-codexlike-projectless",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Codex-like projectless chats for DeepSeek Harness, with working directories created by date and topic on first send.",
   "keywords": [
     "deepseek",
