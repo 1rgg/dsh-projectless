@@ -1,5 +1,15 @@
 # Changelog / 变更日志
 
+## 3.0.3 - 2026-12-17
+
+### 简体中文
+- 适配 Windows x64 DSH Desktop **0.3.0-rc.3**，精确构建 `4dc8703c334f03becd46d65654a70ca4303424be`（dirty=false）；`TARGET_BUILD`、适配器标识 `desktop-0.3.0-rc.3-4dc8703c-runtime-1` 与宿主版本门禁按该构建更新。
+- 七个原版模块指纹与 0.3.0-rc.2 完全相同，未作改动；适配代码与 3.0.2 相同。
+
+### English
+- Targets Windows x64 DSH Desktop **0.3.0-rc.3**, exact build `4dc8703c334f03becd46d65654a70ca4303424be` (dirty=false); `TARGET_BUILD`, adapter id and the host version gate were updated for that build.
+- The seven original-module fingerprints are identical to 0.3.0-rc.2 and were left unchanged; the adaptation code is the same as 3.0.2.
+
 ## 3.0.2 - 2026-12-15
 
 ### 简体中文
