@@ -8,11 +8,12 @@ Write first, choose a project later. This plugin adds Codex-like no-project conv
 
 ## Compatibility
 
-**3.0.3 targets Windows x64 DSH Desktop 0.3.0-rc.3**, exact clean build `4dc8703c334f03becd46d65654a70ca4303424be`. The adapter checks the host build and original module fingerprints at runtime.
+**3.0.4 supports the Windows x64 DSH Desktop 0.3.0 series** (verified on 0.3.0-rc.4, build `63fc956a03bd0f5959dc06614651ee8016a6b53e`). The adapter accepts any 0.3.0-series version (dirty builds rejected) and verifies the seven original module fingerprints at runtime.
 
 | DSH Desktop | Plugin version | Notes |
 | --- | --- | --- |
-| 0.3.0-rc.3 | 3.0.3 (this fork) | Exact Windows x64 build above; hand-adapted, see CHANGELOG |
+| 0.3.0 series (incl. 0.3.0-rc.4) | 3.0.4 (this fork) | 0.3.0-family gate + seven original module fingerprints; hand-adapted, see CHANGELOG |
+| 0.3.0-rc.3 | 3.0.3 (this fork) | Previous exact-build adaptation |
 | 0.3.0-rc.2 | 3.0.2 (this fork) | Previous hand-adapted build |
 | 0.3.0-rc.1 | 3.0.0 (this fork) | Previous hand-adapted build |
 | 0.2.2-rc.5 | 2.0.0 (this fork) | Previous hand-adapted build |
@@ -20,9 +21,9 @@ Write first, choose a project later. This plugin adds Codex-like no-project conv
 | 0.2.1-rc.5 | [1.3.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.3.0) | Use that release's verified build |
 | 0.2.1-rc.3 | [1.2.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.2.0) | Use that release's verified build |
 | 0.2.1-rc.2 | [1.1.0](https://github.com/NoProblUm/dsh-codexlike-projectless/releases/tag/v1.1.0) | Use that release's verified build |
-| rc.4, other builds or platforms | Not validated | Do not bypass the compatibility check |
+| Other major versions or platforms | Not validated | Do not bypass the compatibility check |
 
-Version 3.0.3 is a community adaptation produced for this fork: a runtime-gate and adapter-id refresh for a real 0.3.0-rc.3 installation on top of 3.0.2; the module fingerprints are identical to 0.3.0-rc.2 and no other code changed. It has not gone through the upstream isolated acceptance suite, so treat it as validated only by that hands-on use.
+Version 3.0.4 widens the host gate to the whole 0.3.0 series (previously an exact version + build commit) and makes the adapter id version-neutral; the seven original module fingerprints stay a hard per-module check, so only same-series builds whose seven modules match remain usable. It has not gone through the upstream isolated acceptance suite, so treat it as validated only by that hands-on use.
 
 The 1.x adapter is included in the plugin package. There is no separate installer, Node.js requirement for users, or app.asar modification. If you installed a patched 0.x version, restore the original application using its installation record before migrating.
 

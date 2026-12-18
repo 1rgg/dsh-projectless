@@ -1,5 +1,17 @@
 # Changelog / 变更日志
 
+## 3.0.4 - 2026-12-18
+
+### 简体中文
+- 支持 **Windows x64 DSH Desktop 0.3.0 全系列**（已在 0.3.0-rc.4，构建 `63fc956a03bd0f5959dc06614651ee8016a6b53e`，dirty=false 上验证）：宿主版本门禁从「精确版本 + 精确 build commit」改为 0.3.0 系列判断（`^0.3.0`）；dirty=true 仍拒绝；适配器标识改为版本无关的 `desktop-0.3.0-family-runtime-1`，`matchesHostRuntime` 不再比对 build。
+- 七个原版模块指纹仍是硬性校验：任意 0.3.0 版本只要这七个模块字节一致即可直接使用；若不一致会明确报「宿主模块不匹配」，不会误改。
+- `engines.dsh` 与 `peerDependencies` 改为范围 `>=0.3.0-0 <0.3.1-0`，避免新版本被判 incompatible。
+
+### English
+- Now supports the **Windows x64 DSH Desktop 0.3.0 series** (verified on 0.3.0-rc.4, build `63fc956a03bd0f5959dc06614651ee8016a6b53e`, dirty=false): the host gate is now a 0.3.0-family check (`^0.3.0`) instead of an exact version + build commit; dirty=true is still rejected; the adapter id is the version-neutral `desktop-0.3.0-family-runtime-1` and `matchesHostRuntime` no longer compares build.
+- The seven original module fingerprints remain a hard check: any 0.3.0 build with identical module bytes works; otherwise it refuses explicitly with a module mismatch error.
+- `engines.dsh` and `peerDependencies` now use the range `>=0.3.0-0 <0.3.1-0`.
+
 ## 3.0.3 - 2026-12-17
 
 ### 简体中文

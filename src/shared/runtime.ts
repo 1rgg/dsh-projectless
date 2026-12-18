@@ -1,6 +1,6 @@
-export const ADAPTER_ID = 'desktop-0.3.0-rc.3-4dc8703c-runtime-1'
-export const RUNTIME_PACKAGE_VERSION = '3.0.3'
-export const TARGET_BUILD = '4dc8703c334f03becd46d65654a70ca4303424be'
+export const ADAPTER_ID = 'desktop-0.3.0-family-runtime-1'
+export const RUNTIME_PACKAGE_VERSION = '3.0.4'
+export const TARGET_BUILD = '63fc956a03bd0f5959dc06614651ee8016a6b53e'
 export type RuntimeState = 'checking' | 'restart-required' | 'ready' | 'unsupported' | 'conflict' | 'failed'
 export interface RuntimeStatus {
   state: RuntimeState
@@ -12,7 +12,7 @@ export interface RuntimeStatus {
 }
 
 export function matchesHostRuntime(host: RuntimeStatus): boolean {
-  return host.state === 'ready' && host.adapter === ADAPTER_ID && host.version === RUNTIME_PACKAGE_VERSION && host.build === TARGET_BUILD && host.missingCapabilities.length === 0
+  return host.state === 'ready' && host.adapter === ADAPTER_ID && host.version === RUNTIME_PACKAGE_VERSION && host.missingCapabilities.length === 0
 }
 export const RUNTIME_WRAPPER = Symbol.for('dsh-codexlike-projectless.runtime-wrapper')
 let wrapperGeneration = 0

@@ -8,7 +8,7 @@ import { ADAPTER_ID, RUNTIME_PACKAGE_VERSION, TARGET_BUILD, originalInstance, wr
 const installations = new WeakMap<object, { status: RuntimeStatus, title: NativeTitleBridge }>()
 
 export function assertTargetManifest(manifest: { version?: string | undefined, dshBuildCommit?: string | undefined, dshBuildDirty?: boolean | undefined }) {
-  if (manifest.version !== '0.3.0-rc.3' || manifest.dshBuildCommit !== void 0 && manifest.dshBuildCommit !== TARGET_BUILD || manifest.dshBuildDirty === true) throw new Error('宿主构建不在支持范围内')
+  if (typeof manifest.version !== 'string' || !/^0\.3\.0(?:[-+]|$)/.test(manifest.version) || manifest.dshBuildDirty === true) throw new Error('宿主构建不在支持范围内')
 }
 
 export function assertTargetModule(path: string, read: () => Buffer) {
@@ -32,7 +32,7 @@ export function activateHostRuntime(ctx: Context): { status: RuntimeStatus, titl
         archive = candidate
       } catch {}
     }
-    if (process.platform !== 'win32' || !archive) throw new Error('仅支持已验证的 Windows Desktop 0.3.0-rc.3 构建')
+    if (process.platform !== 'win32' || !archive) throw new Error('仅支持 Windows Desktop 0.3.0 系列构建')
     const manifest = JSON.parse(readFileSync(join(archive, 'package.json'), 'utf8'))
     status.build = manifest.dshBuildCommit ?? 'unknown'
     assertTargetManifest(manifest)
@@ -110,8 +110,8 @@ export function activateHostRuntime(ctx: Context): { status: RuntimeStatus, titl
   }
 }
 
-// Byte fingerprints of the original modules in the verified 0.3.0-rc.3 archive.
-// Regenerated from the shipped app.asar (dshBuildCommit 4dc8703c334f03becd46d65654a70ca4303424be).
+// Byte fingerprints of the original modules in the verified 0.3.0-rc.4 archive.
+// Regenerated from the shipped app.asar (dshBuildCommit 63fc956a03bd0f5959dc06614651ee8016a6b53e).
 const TARGET_MODULES: Record<string, string> = {
 "dsh-client-file-upload/lib/client.js": "f11ff8420f16e9f0b8ed3749332dccb03fd9c06deb5efb5b3f6abef8352b3638",
   "dsh-api-gateway/lib/client.browser.js": "f4ff736cb9eba31499c95eecdaadb87969b46a5edcff310d9009aa32ef032441",
